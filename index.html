@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mohann's Sweet Heart | Artisanal Bakery & Patisserie</title>
+  <meta name="description" content="Welcome to Mohann's Sweet Heart by Chef Mohannn in Anangur, Thiruchengode (637304). Handcrafted artisanal cakes, French pastries, gourmet macarons, and custom celebration cakes in Indian Rupees (₹).">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Great+Vibes&family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Alex+Brush&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Luxury Preloader & Splash Intro Screen -->
+  <div class="preloader-overlay" id="preloader">
+    <div class="preloader-content">
+      <div class="preloader-icon-wrap">
+        <div class="icon-halo-pulse"></div>
+        <i class="fa-solid fa-cake-candles preloader-cake-icon"></i>
+        <div class="preloader-sparkles">
+          <i class="fa-solid fa-sparkles sp-1"></i>
+          <i class="fa-solid fa-heart sp-2"></i>
+          <i class="fa-solid fa-wand-magic-sparkles sp-3"></i>
+        </div>
+      </div>
+      <div class="preloader-brand">
+        <h1 class="preloader-title brand-stylish">Mohann's <span class="heart-accent">Sweet Heart</span></h1>
+        <p class="preloader-subtitle">Haute Pâtisserie &bull; By Chef Mohannn</p>
+        <span class="preloader-location"><i class="fa-solid fa-location-dot"></i> Anangur, Thiruchengode - 637304</span>
+      </div>
+      
+      <!-- Progress Bar & Status -->
+      <div class="preloader-progress-wrap">
+        <div class="preloader-progress-bar" id="progressBar"></div>
+      </div>
+      
+      <p class="preloader-loading-text" id="preloaderStatus">Baking sweet experiences...</p>
+      
+      <button class="btn btn-gold preloader-enter-btn" id="enterSiteBtn" onclick="dismissPreloader()">
+        <span>Enter Boutique</span>
+        <i class="fa-solid fa-arrow-right"></i>
+      </button>
+    </div>
+    
+    <!-- Floating background mini cakes on splash screen -->
+    <div class="splash-bg-decor decor-1"><i class="fa-solid fa-cake-candles"></i></div>
+    <div class="splash-bg-decor decor-2"><i class="fa-solid fa-cookie-bite"></i></div>
+    <div class="splash-bg-decor decor-3"><i class="fa-solid fa-heart"></i></div>
+  </div>
+
+  <!-- Top Announcement Bar -->
+  <div class="top-banner">
+    <div class="banner-container">
+      <span class="banner-tag"><i class="fa-solid fa-crown"></i> Chef Mohannn's Grand Selection</span>
+      <p class="banner-text">Complimentary Sandalwood Box Delivery on Orders Over ₹499 &bull; Fresh Daily Batches at 7:00 AM &bull; Anangur, Thiruchengode</p>
+      <div class="banner-contact">
+        <a href="mailto:mohaneshv32007@gmail.com"><i class="fa-solid fa-envelope"></i> mohaneshv32007@gmail.com</a>
+        <a href="https://instagram.com/_mohanx.__" target="_blank" rel="noopener noreferrer" style="margin-left: 15px;"><i class="fa-brands fa-instagram"></i> @_mohanx.__</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Navigation (Flexbox) -->
+  <header class="site-header" id="navbar">
+    <nav class="nav-container">
+      <a href="#" class="brand-logo">
+        <div class="logo-icon-wrap">
+          <i class="fa-solid fa-cake-candles"></i>
+        </div>
+        <div class="logo-text">
+          <span class="logo-title brand-stylish">Mohann's <span class="heart-accent">Sweet Heart</span></span>
+          <span class="logo-subtitle">Haute Pâtisserie &bull; By Chef Mohannn</span>
+        </div>
+      </a>
+
+      <!-- Desktop Nav Links -->
+      <ul class="nav-menu" id="navMenu">
+        <li class="nav-item"><a href="#hero" class="nav-link active">Home</a></li>
+        <li class="nav-item"><a href="#specialties" class="nav-link">Our Menu</a></li>
+        <li class="nav-item"><a href="#story" class="nav-link">Chef's Atelier</a></li>
+        <li class="nav-item"><a href="#custom-cakes" class="nav-link">Custom Cakes</a></li>
+        <li class="nav-item"><a href="#testimonials" class="nav-link">Reviews</a></li>
+        <li class="nav-item"><a href="#contact" class="nav-link">Visit Us</a></li>
+      </ul>
+
+      <!-- Action Buttons & Cart -->
+      <div class="nav-actions">
+        <a href="https://instagram.com/_mohanx.__" target="_blank" rel="noopener noreferrer" class="icon-btn insta-pill-btn" aria-label="Instagram Profile" title="Follow @_mohanx.__ on Instagram">
+          <i class="fa-brands fa-instagram"></i>
+        </a>
+        <button class="cart-pill-btn" id="cartOpenBtn" aria-label="View shopping bag">
+          <i class="fa-solid fa-bag-shopping"></i>
+          <span class="cart-pill-text">Bag</span>
+          <span class="cart-count-badge" id="cartCountBadge">0</span>
+        </button>
+        <a href="#custom-cakes" class="btn btn-primary nav-cta">Reserve Order</a>
+        <button class="hamburger-btn" id="hamburgerBtn" aria-label="Toggle mobile menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Mobile Drawer Menu -->
+  <div class="mobile-drawer-overlay" id="drawerOverlay"></div>
+  <aside class="mobile-drawer" id="mobileDrawer">
+    <div class="drawer-header">
+      <div class="logo-text">
+        <span class="logo-title brand-stylish">Mohann's <span class="heart-accent">Sweet Heart</span></span>
+        <span class="logo-subtitle">By Chef Mohannn</span>
+      </div>
+      <button class="drawer-close" id="drawerClose" aria-label="Close navigation">&times;</button>
+    </div>
+    <ul class="mobile-links">
+      <li><a href="#hero" class="mobile-link"><i class="fa-solid fa-house"></i> Home</a></li>
+      <li><a href="#specialties" class="mobile-link"><i class="fa-solid fa-utensils"></i> Signature Menu</a></li>
+      <li><a href="#story" class="mobile-link"><i class="fa-solid fa-wand-magic-sparkles"></i> Chef Mohannn's Story</a></li>
+      <li><a href="#custom-cakes" class="mobile-link"><i class="fa-solid fa-birthday-cake"></i> Custom Cakes</a></li>
+      <li><a href="#testimonials" class="mobile-link"><i class="fa-solid fa-star"></i> Guest Reviews</a></li>
+      <li><a href="#contact" class="mobile-link"><i class="fa-solid fa-location-dot"></i> Visit Boutique (Anangur)</a></li>
+      <li><a href="https://instagram.com/_mohanx.__" target="_blank" rel="noopener noreferrer" class="mobile-link instagram-link"><i class="fa-brands fa-instagram"></i> Follow @_mohanx.__</a></li>
+    </ul>
+    <div class="drawer-footer">
+      <p><i class="fa-solid fa-location-dot"></i> Anangur, Thiruchengode, 637304</p>
+      <p><i class="fa-solid fa-envelope"></i> mohaneshv32007@gmail.com</p>
+      <a href="#specialties" class="btn btn-primary btn-block" style="margin-top: 15px;" onclick="closeDrawer()">Browse Catalog</a>
+    </div>
+  </aside>
+
+  <!-- Hero Section (Responsive Flexbox / Grid Split with Cake on Right) -->
+  <section class="hero-section" id="hero">
+    <div class="container hero-container">
+      
+      <!-- Left Content Column -->
+      <div class="hero-content">
+        <div class="hero-tag-wrap">
+          <span class="luxury-badge"><i class="fa-solid fa-award"></i> Master Pastry Chef Mohannn</span>
+        </div>
+        <h1 class="hero-title">
+          Handcrafted Luxury <br>
+          <span class="cursive-accent">from</span> <span class="brand-glow">Mohann's Sweet Heart</span>
+        </h1>
+        <p class="hero-description">
+          Welcome to our boutique sweet bakery in <strong>Anangur, Thiruchengode (637304)</strong>. Chef Mohannn harmonizes pure sandalwood elegance with European pastry craft, rich Belgian chocolates, and fresh farm-to-table cream.
+        </p>
+
+        <!-- CTA Buttons -->
+        <div class="hero-buttons">
+          <a href="#specialties" class="btn btn-primary">
+            <span>Explore Menu (₹)</span>
+            <i class="fa-solid fa-arrow-right"></i>
+          </a>
+          <a href="#custom-cakes" class="btn btn-secondary">
+            <i class="fa-solid fa-cake-candles"></i>
+            <span>Order Custom Cake</span>
+          </a>
+        </div>
+
+        <!-- Trust Badges (Flexbox) -->
+        <div class="hero-features-flex">
+          <div class="feature-item">
+            <div class="feat-icon"><i class="fa-solid fa-location-dot"></i></div>
+            <div class="feat-info">
+              <strong>Thiruchengode</strong>
+              <span>Anangur &bull; 637304</span>
+            </div>
+          </div>
+          <div class="feature-item">
+            <div class="feat-icon"><i class="fa-solid fa-fire-burner"></i></div>
+            <div class="feat-info">
+              <strong>Chef Mohannn</strong>
+              <span>Baked Fresh Daily</span>
+            </div>
+          </div>
+          <div class="feature-item">
+            <div class="feat-icon"><i class="fa-solid fa-truck-fast"></i></div>
+            <div class="feat-info">
+              <strong>Free Delivery</strong>
+              <span>On Orders Above ₹499</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: Featured Showcase Cake (User Request: Cake on right side of the page) -->
+      <div class="hero-visual">
+        <div class="hero-cake-stage">
+          <!-- Background Sandal Decorative Halo -->
+          <div class="halo-circle"></div>
+          <div class="halo-ring"></div>
+          
+          <!-- Floating Mini Cakes / Sparkle Accents -->
+          <div class="floating-bubble bubble-1"><i class="fa-solid fa-cake-candles"></i></div>
+          <div class="floating-bubble bubble-2"><i class="fa-solid fa-cookie-bite"></i></div>
+          <div class="floating-bubble bubble-3"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+
+          <!-- Main Hero Cake Image Card (Plated Black Triangle Slice with Cascading Cream) -->
+          <div class="hero-cake-card triangle-cake-card noir-black-card">
+            <div class="cake-img-wrapper">
+              <img src="https://images.unsplash.com/photo-1606890737304-57a1ca8a5b62?auto=format&fit=crop&w=1000&q=85" alt="Chef Mohannn's Noir Black Triangle Cake Slice with Cascading Cream" class="main-hero-cake" id="heroMainImg">
+              <div class="cake-badge"><i class="fa-solid fa-moon"></i> Noir Black Triangle Slice</div>
+              <div class="cream-drip-badge"><i class="fa-solid fa-droplet"></i> Cascading White Cream</div>
+            </div>
+
+            <!-- Floating Glassmorphism Tag 1 (Price & Rating) -->
+            <div class="floating-tag tag-top-left">
+              <div class="tag-stars">
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+              </div>
+              <span class="tag-label">4.99 &bull; Noir Special in Anangur</span>
+            </div>
+
+            <!-- Floating Glassmorphism Tag 2 (Featured Item Card) -->
+            <div class="floating-tag tag-bottom-right">
+              <div class="tag-thumb">
+                <i class="fa-solid fa-cake-candles"></i>
+              </div>
+              <div class="tag-text">
+                <span class="cake-name">Noir Black Truffle Triangle Slice</span>
+                <span class="cake-price">₹420.00 <span class="price-unit">/ Plated Slice</span></span>
+              </div>
+              <button class="tag-add-btn" onclick="addToCartDirect('Noir Black Truffle Triangle Slice', 420.00, 'https://images.unsplash.com/photo-1606890737304-57a1ca8a5b62?auto=format&fit=crop&w=600&q=80', 'Plated Desserts')" aria-label="Add to bag">
+                <i class="fa-solid fa-plus"></i>
+              </button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Metrics / Sandalwood Ribbon (CSS Grid) -->
+  <section class="ribbon-stats-section">
+    <div class="container ribbon-grid">
+      <div class="ribbon-card">
+        <span class="ribbon-num">50+</span>
+        <span class="ribbon-label">Chef Mohannn Recipes</span>
+      </div>
+      <div class="ribbon-card">
+        <span class="ribbon-num">100%</span>
+        <span class="ribbon-label">Pure Sandalwood Ambiance</span>
+      </div>
+      <div class="ribbon-card">
+        <span class="ribbon-num">15k+</span>
+        <span class="ribbon-label">Celebration Cakes in Thiruchengode</span>
+      </div>
+      <div class="ribbon-card">
+        <span class="ribbon-num">₹499+</span>
+        <span class="ribbon-label">Free Box Delivery</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Signature Menu Section (CSS Grid + Category Filter) -->
+  <section class="specialties-section" id="specialties">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag"><i class="fa-solid fa-wand-magic-sparkles"></i> Hand-Crafted Daily</span>
+        <h2 class="section-title">Chef Mohannn's Signature Delicacies</h2>
+        <div class="title-divider">
+          <span class="line"></span>
+          <i class="fa-solid fa-cake-candles"></i>
+          <span class="line"></span>
+        </div>
+        <p class="section-desc">
+          Prepared every morning in Anangur with European cultured butter, stone-ground flours, and natural ingredients. All prices listed in Indian Rupees (₹).
+        </p>
+      </div>
+
+      <!-- Filter Buttons (Flexbox) -->
+      <div class="filter-pills-wrap">
+        <button class="filter-pill active" data-category="all"><i class="fa-solid fa-border-all"></i> All Delights</button>
+        <button class="filter-pill" data-category="cakes"><i class="fa-solid fa-cake-candles"></i> Signature Cakes</button>
+        <button class="filter-pill" data-category="pastries"><i class="fa-solid fa-cookie"></i> French Pastries</button>
+        <button class="filter-pill" data-category="macarons"><i class="fa-solid fa-circle-dot"></i> Macaron Boxes</button>
+        <button class="filter-pill" data-category="desserts"><i class="fa-solid fa-ice-cream"></i> Plated Desserts</button>
+      </div>
+
+      <!-- Products Display Grid (CSS Grid) -->
+      <div class="products-grid" id="productsGrid">
+        <!-- Dynamically rendered by app.js with INR (₹) prices -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Bakery Experience & Heritage Story Section (Flexbox & Grid Layout) -->
+  <section class="story-section" id="story">
+    <div class="container story-grid">
+      <!-- Story Visuals -->
+      <div class="story-visuals">
+        <div class="story-img-main">
+          <img src="https://images.unsplash.com/photo-1517433670267-08bbd4be890f?auto=format&fit=crop&w=1000&q=80" alt="Chef Mohannn crafting delicate artisanal cakes" class="story-chef-img">
+          <div class="story-experience-stamp">
+            <span class="stamp-years">M</span>
+            <span class="stamp-text">Master Patissier Chef Mohannn's Kitchen</span>
+          </div>
+        </div>
+        <div class="story-img-secondary">
+          <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=600&q=80" alt="Freshly baked artisan pastries">
+        </div>
+      </div>
+
+      <!-- Story Content -->
+      <div class="story-content">
+        <span class="section-tag"><i class="fa-solid fa-leaf"></i> The Master Patissier</span>
+        <h2 class="section-title">The Story Behind Mohann's Sweet Heart</h2>
+        <div class="title-divider left-align">
+          <span class="line"></span>
+          <i class="fa-solid fa-wheat-awn"></i>
+          <span class="line"></span>
+        </div>
+        <p class="story-lead">
+          Founded in Anangur, Thiruchengode, <em>Mohann's Sweet Heart</em> by Chef Mohannn represents the peak of artisanal dessert craftsmanship.
+        </p>
+        <p class="story-p">
+          Surrounded by tranquil sandalwood hues and warm alabaster lighting, our bakery blends classic European lamination and chocolate temper techniques with rich Indian celebration flavors.
+        </p>
+
+        <!-- Bento Value Props (CSS Grid) -->
+        <div class="story-values-grid">
+          <div class="value-box">
+            <i class="fa-solid fa-clock-rotate-left"></i>
+            <div>
+              <h4>72-Hour Lamination</h4>
+              <p>For paper-thin, shatteringly crisp puff dough.</p>
+            </div>
+          </div>
+          <div class="value-box">
+            <i class="fa-solid fa-seedling"></i>
+            <div>
+              <h4>100% Pure Ingredients</h4>
+              <p>Natural butter, farm vanilla, and premium cocoa.</p>
+            </div>
+          </div>
+          <div class="value-box">
+            <i class="fa-solid fa-gem"></i>
+            <div>
+              <h4>24K Edible Gold Inlays</h4>
+              <p>Finishing touches for majestic celebrations.</p>
+            </div>
+          </div>
+          <div class="value-box">
+            <i class="fa-solid fa-location-dot"></i>
+            <div>
+              <h4>Local Pride &bull; Thiruchengode</h4>
+              <p>Proudly serving Anangur and surrounding regions.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="story-signature-wrap">
+          <div class="chef-quote">
+            “Baking is architecture, pure passion, and love served from the heart on fine porcelain.”
+          </div>
+          <div class="chef-sign">
+            <span class="chef-name">Chef Mohannn &bull; Master Patissier & Founder</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Custom Cake Atelier Section (CSS Flexbox & Grid) -->
+  <section class="custom-cake-section" id="custom-cakes">
+    <div class="container">
+      <div class="custom-cake-card">
+        <div class="custom-cake-content">
+          <span class="section-tag"><i class="fa-solid fa-crown"></i> Bespoke Creations</span>
+          <h2 class="section-title text-white">Custom Wedding & Birthday Cakes by Chef Mohannn</h2>
+          <p class="text-sandal-light">
+            From majestic multi-tiered royal wedding cakes to modern minimalist birthday centerpieces, Chef Mohannn designs custom cakes tailored to your celebrations in Thiruchengode.
+          </p>
+          <div class="custom-features-list">
+            <div class="c-feat"><i class="fa-solid fa-check"></i> Private 1-on-1 Flavor Consultation in Anangur</div>
+            <div class="c-feat"><i class="fa-solid fa-check"></i> Custom Sugar Floral Sculptures & Edible Gold</div>
+            <div class="c-feat"><i class="fa-solid fa-check"></i> Safe Temperature-Controlled Delivery across Thiruchengode</div>
+          </div>
+          <div class="custom-btn-group">
+            <a href="#contact" class="btn btn-gold"><i class="fa-solid fa-calendar-check"></i> Book Consultation</a>
+            <a href="mailto:mohaneshv32007@gmail.com" class="btn btn-outline-white"><i class="fa-solid fa-envelope"></i> Email Chef Mohannn</a>
+          </div>
+        </div>
+
+        <div class="custom-cake-visual">
+          <div class="custom-visual-wrapper">
+            <img src="https://images.unsplash.com/photo-1535141192574-5d4897c13136?auto=format&fit=crop&w=800&q=80" alt="Bespoke Luxury Tiered Cake by Chef Mohannn" class="custom-showcase-img">
+            <div class="floating-art-badge">
+              <i class="fa-solid fa-wand-magic-sparkles"></i>
+              <span>Mohann's Signature Sugar Art</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Customer Testimonials Section (CSS Grid) -->
+  <section class="testimonials-section" id="testimonials">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag"><i class="fa-solid fa-heart"></i> Patron Reflections</span>
+        <h2 class="section-title">Loved Across Thiruchengode</h2>
+        <div class="title-divider">
+          <span class="line"></span>
+          <i class="fa-solid fa-quote-right"></i>
+          <span class="line"></span>
+        </div>
+        <p class="section-desc">What our guests say about dining at Mohann's Sweet Heart and enjoying Chef Mohannn's cakes.</p>
+      </div>
+
+      <div class="testimonials-grid">
+        <div class="review-card">
+          <div class="review-stars">
+            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+          </div>
+          <p class="review-text">
+            “The moment you step into Mohann's Sweet Heart in Anangur, the sandal and white aesthetics feel so luxurious. Chef Mohannn's Royal Velvet Truffle cake was absolute heaven!”
+          </p>
+          <div class="reviewer-profile">
+            <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=150&q=80" alt="Priya R." class="reviewer-avatar">
+            <div>
+              <h5 class="reviewer-name">Priya R.</h5>
+              <span class="reviewer-title">Food & Lifestyle Enthusiast</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="review-card featured">
+          <div class="card-ribbon">Signature Choice</div>
+          <div class="review-stars">
+            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+          </div>
+          <p class="review-text">
+            “We ordered a three-tier pistachio rose cake for our wedding reception in Thiruchengode. Chef Mohannn made our day unforgettable. The best bakery in the region!”
+          </p>
+          <div class="reviewer-profile">
+            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=150&q=80" alt="Karthik & Sneha" class="reviewer-avatar">
+            <div>
+              <h5 class="reviewer-name">Karthik & Sneha</h5>
+              <span class="reviewer-title">Thiruchengode</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="review-card">
+          <div class="review-stars">
+            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+          </div>
+          <p class="review-text">
+            “The French macarons and chocolate choux puffs are unmatched. Beautiful warm sandal ambiance and top-tier service by Chef Mohannn and his team.”
+          </p>
+          <div class="reviewer-profile">
+            <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=150&q=80" alt="Divya Mohan" class="reviewer-avatar">
+            <div>
+              <h5 class="reviewer-name">Divya Mohan</h5>
+              <span class="reviewer-title">Architect</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Visit Us / Reservation & Boutique Info (CSS Grid) -->
+  <section class="visit-section" id="contact">
+    <div class="container visit-grid">
+      <!-- Boutique Info -->
+      <div class="visit-info-card">
+        <span class="section-tag"><i class="fa-solid fa-shop"></i> Boutique Location</span>
+        <h2 class="section-title">Visit Mohann's Sweet Heart</h2>
+        <p class="visit-desc">
+          Step into our warm sandalwood sanctuary in Anangur. Enjoy afternoon tea, savor a fresh slice from our display showcase, or consult Chef Mohannn for your celebrations.
+        </p>
+
+        <div class="info-items-stack">
+          <div class="info-item">
+            <div class="info-icon"><i class="fa-solid fa-location-dot"></i></div>
+            <div>
+              <strong>Boutique Address</strong>
+              <p>Anangur, Thiruchengode, Tamil Nadu &bull; PIN: 637304</p>
+            </div>
+          </div>
+
+          <div class="info-item">
+            <div class="info-icon"><i class="fa-regular fa-clock"></i></div>
+            <div>
+              <strong>Service Hours</strong>
+              <p>Mon – Sun: 7:00 AM – 10:00 PM</p>
+            </div>
+          </div>
+
+          <div class="info-item">
+            <div class="info-icon"><i class="fa-solid fa-envelope"></i></div>
+            <div>
+              <strong>Email Inquiries</strong>
+              <p><a href="mailto:mohaneshv32007@gmail.com" class="contact-link">mohaneshv32007@gmail.com</a></p>
+            </div>
+          </div>
+
+          <div class="info-item">
+            <div class="info-icon"><i class="fa-brands fa-instagram"></i></div>
+            <div>
+              <strong>Official Instagram</strong>
+              <p><a href="https://instagram.com/_mohanx.__" target="_blank" rel="noopener noreferrer" class="contact-link">@_mohanx.__</a></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="social-links-row">
+          <a href="https://instagram.com/_mohanx.__" target="_blank" rel="noopener noreferrer" class="social-bubble instagram" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a href="mailto:mohaneshv32007@gmail.com" class="social-bubble email" aria-label="Email Chef Mohannn"><i class="fa-solid fa-envelope"></i></a>
+          <a href="#" class="social-bubble" aria-label="Pinterest"><i class="fa-brands fa-pinterest-p"></i></a>
+          <a href="#" class="social-bubble" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+        </div>
+      </div>
+
+      <!-- Quick Reservation / Cake Request Form -->
+      <div class="visit-form-card">
+        <h3 class="form-title">Reserve a Table / Inquire</h3>
+        <p class="form-subtitle">Let Chef Mohannn prepare a warm sandal lounge table for you in Anangur.</p>
+        <form id="reservationForm" onsubmit="handleReservation(event)">
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label for="resName">Your Full Name</label>
+              <input type="text" id="resName" class="form-control" placeholder="e.g. Mohanesh" required>
+            </div>
+            <div class="form-group">
+              <label for="resPhone">Phone Number</label>
+              <input type="tel" id="resPhone" class="form-control" placeholder="+91 98765 43210" required>
+            </div>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label for="resDate">Preferred Date</label>
+              <input type="date" id="resDate" class="form-control" required>
+            </div>
+            <div class="form-group">
+              <label for="resType">Occasion / Service</label>
+              <select id="resType" class="form-control" required>
+                <option value="custom">Custom Cake Consultation with Chef Mohannn</option>
+                <option value="tea">High Tea & Pastry Tasting (2-4 guests)</option>
+                <option value="patio">Sandal Terrace Dining</option>
+                <option value="takeout">Pre-Order Box Pickup in Anangur</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="resNotes">Special Requests / Dietary Preferences / Cake Message</label>
+            <textarea id="resNotes" class="form-control" rows="3" placeholder="Specify flavors, eggless preference, birthday name, or delivery location in Thiruchengode..."></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block">
+            <i class="fa-solid fa-paper-plane"></i> Send Inquiry to Chef Mohannn
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer Section (CSS Grid Layout) -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-col brand-col">
+        <div class="brand-logo footer-logo">
+          <div class="logo-icon-wrap">
+            <i class="fa-solid fa-cake-candles"></i>
+          </div>
+          <div class="logo-text">
+            <span class="logo-title brand-stylish text-white">Mohann's <span class="heart-accent">Sweet Heart</span></span>
+            <span class="logo-subtitle text-sandal">By Chef Mohannn &bull; 637304</span>
+          </div>
+        </div>
+        <p class="footer-about-text">
+          Where master pastry artistry and warm sandalwood tranquility unite in Anangur, Thiruchengode. Handcrafted every sunrise by Chef Mohannn.
+        </p>
+        <div class="footer-cert-badges">
+          <span><i class="fa-solid fa-location-dot"></i> Anangur, Thiruchengode, 637304</span>
+          <span><i class="fa-solid fa-envelope"></i> mohaneshv32007@gmail.com</span>
+          <span><i class="fa-brands fa-instagram"></i> @_mohanx.__</span>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4 class="footer-heading">Bakery Collections</h4>
+        <ul class="footer-links">
+          <li><a href="#specialties">Signature Layered Cakes (₹)</a></li>
+          <li><a href="#specialties">Macaron Gift Boxes</a></li>
+          <li><a href="#specialties">French Choux & Éclairs</a></li>
+          <li><a href="#specialties">Artisanal Brioche & Breads</a></li>
+          <li><a href="#custom-cakes">Chef Mohannn Custom Cakes</a></li>
+          <li><a href="#specialties">Eggless & Gluten-Friendly</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4 class="footer-heading">Boutique & Connect</h4>
+        <ul class="footer-links">
+          <li><a href="#story">Chef Mohannn's Story</a></li>
+          <li><a href="#custom-cakes">Bespoke Wedding Cakes</a></li>
+          <li><a href="https://instagram.com/_mohanx.__" target="_blank" rel="noopener noreferrer">Instagram: @_mohanx.__</a></li>
+          <li><a href="mailto:mohaneshv32007@gmail.com">Email Concierge</a></li>
+          <li><a href="#contact">Anangur Boutique Location</a></li>
+          <li><a href="#testimonials">Customer Reviews</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col newsletter-col">
+        <h4 class="footer-heading">Sweet Heart Newsletter</h4>
+        <p class="newsletter-desc">Subscribe to receive Chef Mohannn's secret seasonal cake announcements and celebration offers in Thiruchengode.</p>
+        <form class="newsletter-form" onsubmit="handleNewsletter(event)">
+          <div class="input-wrap">
+            <input type="email" placeholder="Enter your email address" required class="newsletter-input" id="newsEmail">
+            <button type="submit" class="newsletter-submit-btn" aria-label="Subscribe"><i class="fa-solid fa-arrow-right"></i></button>
+          </div>
+          <span class="newsletter-note"><i class="fa-solid fa-lock"></i> Direct inquiries to mohaneshv32007@gmail.com</span>
+        </form>
+      </div>
+    </div>
+
+    <!-- Bottom Copyright Bar -->
+    <div class="footer-bottom">
+      <div class="container footer-bottom-flex">
+        <p>&copy; 2026 Mohann's Sweet Heart &bull; Chef Mohannn &bull; Anangur, Thiruchengode - 637304. All rights reserved.</p>
+        <div class="footer-bottom-links">
+          <a href="https://instagram.com/_mohanx.__" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-instagram"></i> @_mohanx.__</a>
+          <a href="mailto:mohaneshv32007@gmail.com"><i class="fa-solid fa-envelope"></i> mohaneshv32007@gmail.com</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Slide-out Shopping Cart Drawer (in INR ₹) -->
+  <div class="cart-drawer-overlay" id="cartOverlay"></div>
+  <aside class="cart-drawer" id="cartDrawer">
+    <div class="cart-drawer-header">
+      <div class="cart-header-title">
+        <i class="fa-solid fa-bag-shopping"></i>
+        <span>Your Bakery Bag (<span id="cartTotalItems">0</span>)</span>
+      </div>
+      <button class="cart-drawer-close" id="cartCloseBtn">&times;</button>
+    </div>
+
+    <!-- Cart Item List Container -->
+    <div class="cart-drawer-body" id="cartItemsContainer">
+      <div class="empty-cart-state">
+        <div class="empty-cart-icon"><i class="fa-solid fa-cake-candles"></i></div>
+        <p class="empty-cart-title">Your Sweet Bag is Empty</p>
+        <p class="empty-cart-desc">Explore Chef Mohannn's signature cakes and fresh pastries to treat yourself!</p>
+        <a href="#specialties" class="btn btn-primary" onclick="closeCart()">Browse Delights</a>
+      </div>
+    </div>
+
+    <!-- Cart Drawer Footer -->
+    <div class="cart-drawer-footer" id="cartFooter" style="display: none;">
+      <div class="cart-summary-line">
+        <span>Packaging:</span>
+        <span class="free-badge">Sandalwood Gift Box (Free)</span>
+      </div>
+      <div class="cart-summary-line total-line">
+        <span>Estimated Total:</span>
+        <span class="cart-total-price" id="cartTotalPrice">₹0.00</span>
+      </div>
+      <button class="btn btn-primary btn-block checkout-btn" onclick="handleCheckout()">
+        <i class="fa-solid fa-lock"></i> Proceed to Checkout (₹)
+      </button>
+    </div>
+  </aside>
+
+  <!-- Quick View Modal -->
+  <div class="modal-overlay" id="quickModalOverlay">
+    <div class="modal-box" id="quickModalBox">
+      <button class="modal-close" onclick="closeQuickModal()">&times;</button>
+      <div class="modal-body-grid" id="quickModalContent">
+        <!-- Rendered dynamically in INR (₹) -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- Sticky Mobile Action Bar -->
+  <div class="mobile-sticky-actionbar">
+    <a href="#specialties" class="actionbar-item">
+      <i class="fa-solid fa-utensils"></i>
+      <span>Menu</span>
+    </a>
+    <a href="#custom-cakes" class="actionbar-item">
+      <i class="fa-solid fa-cake-candles"></i>
+      <span>Custom</span>
+    </a>
+    <button class="actionbar-item cart-action" onclick="openCart()">
+      <i class="fa-solid fa-bag-shopping"></i>
+      <span class="mob-cart-badge" id="mobCartBadge">0</span>
+      <span>Bag</span>
+    </button>
+    <a href="https://instagram.com/_mohanx.__" target="_blank" rel="noopener noreferrer" class="actionbar-item">
+      <i class="fa-brands fa-instagram"></i>
+      <span>Insta</span>
+    </a>
+    <a href="mailto:mohaneshv32007@gmail.com" class="actionbar-item">
+      <i class="fa-solid fa-envelope"></i>
+      <span>Email</span>
+    </a>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
