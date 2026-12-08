@@ -1090,6 +1090,61 @@ button {
   filter: contrast(1.06) saturate(1.05);
 }
 
+/* Seamless Page-Attached Cake Style (Removes Square Box Frame) */
+.hero-cake-card.cake-attached {
+  background: transparent;
+  border: none;
+  padding: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.hero-cake-card.cake-attached::after {
+  content: '';
+  position: absolute;
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 78%;
+  height: 36px;
+  background: radial-gradient(ellipse at center, rgba(38, 24, 14, 0.25) 0%, rgba(164, 120, 77, 0.12) 48%, transparent 76%);
+  filter: blur(8px);
+  z-index: 0;
+  pointer-events: none;
+}
+
+.hero-cake-card.cake-attached .cake-img-wrapper {
+  overflow: visible;
+  border-radius: 0;
+  background: transparent;
+  z-index: 2;
+}
+
+.hero-cake-card.cake-attached .main-hero-cake {
+  border-radius: 50%;
+  -webkit-mask-image: radial-gradient(ellipse 72% 72% at 50% 50%, #000 52%, rgba(0, 0, 0, 0.85) 68%, rgba(0, 0, 0, 0.35) 84%, transparent 98%);
+  mask-image: radial-gradient(ellipse 72% 72% at 50% 50%, #000 52%, rgba(0, 0, 0, 0.85) 68%, rgba(0, 0, 0, 0.35) 84%, transparent 98%);
+  filter: drop-shadow(0 24px 34px rgba(38, 24, 14, 0.22)) contrast(1.07) saturate(1.05);
+}
+
+.hero-cake-card.cake-attached .cake-badge {
+  top: 10px;
+  left: 8px;
+  z-index: 4;
+}
+
+.hero-cake-card.cake-attached .cream-drip-badge {
+  bottom: 24px;
+  left: 4px;
+  z-index: 4;
+}
+
+.hero-cake-card.cake-attached .tag-top-left {
+  top: -14px;
+  right: -10px;
+  left: auto;
+}
+
 /* Floating Glassmorphic Badges */
 .floating-tag {
   position: absolute;
@@ -2636,6 +2691,14 @@ button {
 
   .hero-cake-card {
     padding: 0.6rem;
+  }
+
+  .hero-cake-card.cake-attached {
+    padding: 0;
+  }
+
+  .hero-cake-card.cake-attached .tag-top-left {
+    position: static;
   }
 
   .tag-top-left, .tag-bottom-right {
