@@ -81,6 +81,7 @@
         <li class="nav-item"><a href="#specialties" class="nav-link">Our Menu</a></li>
         <li class="nav-item"><a href="#story" class="nav-link">Chef's Atelier</a></li>
         <li class="nav-item"><a href="#custom-cakes" class="nav-link">Custom Cakes</a></li>
+        <li class="nav-item"><a href="#vip-club" class="nav-link">VIP Club</a></li>
         <li class="nav-item"><a href="#testimonials" class="nav-link">Reviews</a></li>
         <li class="nav-item"><a href="#contact" class="nav-link">Visit Us</a></li>
       </ul>
@@ -120,6 +121,7 @@
       <li><a href="#specialties" class="mobile-link"><i class="fa-solid fa-utensils"></i> Signature Menu</a></li>
       <li><a href="#story" class="mobile-link"><i class="fa-solid fa-wand-magic-sparkles"></i> Chef Mohannn's Story</a></li>
       <li><a href="#custom-cakes" class="mobile-link"><i class="fa-solid fa-birthday-cake"></i> Custom Cakes</a></li>
+      <li><a href="#vip-club" class="mobile-link"><i class="fa-solid fa-user-shield"></i> VIP Member Club</a></li>
       <li><a href="#testimonials" class="mobile-link"><i class="fa-solid fa-star"></i> Guest Reviews</a></li>
       <li><a href="#contact" class="mobile-link"><i class="fa-solid fa-location-dot"></i> Visit Boutique (Anangur)</a></li>
       <li><a href="https://instagram.com/_mohanx.__" target="_blank" rel="noopener noreferrer" class="mobile-link instagram-link"><i class="fa-brands fa-instagram"></i> Follow @_mohanx.__</a></li>
@@ -466,6 +468,214 @@
               <span class="reviewer-title">Architect</span>
             </div>
           </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VIP Club & Client-Side Form Validation Portal -->
+  <section class="vip-club-section" id="vip-club">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag"><i class="fa-solid fa-shield-halved"></i> Verified Client Portal</span>
+        <h2 class="section-title">Join Chef Mohannn's VIP Patisserie Club</h2>
+        <div class="title-divider">
+          <span class="line"></span>
+          <i class="fa-solid fa-crown"></i>
+          <span class="line"></span>
+        </div>
+        <p class="section-desc">
+          Experience our real-time client-side form validation system. Register to unlock exclusive chef tastings, bespoke custom cake reservations, and priority sandalwood delivery in Thiruchengode.
+        </p>
+      </div>
+
+      <div class="vip-container-grid">
+        <!-- Left Side: VIP Perks & Interactive Tester Helper -->
+        <div class="vip-perks-card">
+          <div class="perks-badge"><i class="fa-solid fa-sparkles"></i> Exclusive Member Privileges</div>
+          <h3 class="perks-title">Haute Patisserie Benefits</h3>
+          <p class="perks-desc">Experience artisanal desserts with personalized consultation from Chef Mohannn in Anangur.</p>
+          
+          <div class="perks-list">
+            <div class="perk-item">
+              <div class="perk-icon"><i class="fa-solid fa-cake-candles"></i></div>
+              <div>
+                <h4>Custom Cake Consultation</h4>
+                <p>Complimentary 1-on-1 flavor design and tasting sessions.</p>
+              </div>
+            </div>
+            <div class="perk-item">
+              <div class="perk-icon"><i class="fa-solid fa-percent"></i></div>
+              <div>
+                <h4>Instant 15% Welcome Voucher</h4>
+                <p>Applied directly on your first online or boutique order.</p>
+              </div>
+            </div>
+            <div class="perk-item">
+              <div class="perk-icon"><i class="fa-solid fa-truck-fast"></i></div>
+              <div>
+                <h4>Priority Express Dispatch</h4>
+                <p>Guaranteed temperature-controlled delivery in Thiruchengode.</p>
+              </div>
+            </div>
+            <div class="perk-item">
+              <div class="perk-icon"><i class="fa-solid fa-shield-check"></i></div>
+              <div>
+                <h4>Client-Side Data Verification</h4>
+                <p>Strict input sanitation &amp; real-time client validation.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Quick Autofill Test Controls -->
+          <div class="demo-test-controls">
+            <span class="demo-label"><i class="fa-solid fa-vial"></i> Quick Test Validation:</span>
+            <div class="demo-btn-group">
+              <button type="button" class="btn-demo-test valid-test" id="btnTestValid">
+                <i class="fa-solid fa-check"></i> Fill Valid Sample
+              </button>
+              <button type="button" class="btn-demo-test invalid-test" id="btnTestInvalid">
+                <i class="fa-solid fa-triangle-exclamation"></i> Fill Invalid Sample
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Side: The Comprehensive Form Validation System -->
+        <div class="vip-form-card">
+          <div class="form-header-badge">
+            <i class="fa-solid fa-lock"></i> Client-Side JavaScript Validated Form
+          </div>
+          <h3 class="vip-form-title">VIP Member Registration</h3>
+          <p class="vip-form-subtitle">All fields are dynamically verified in real-time before submission.</p>
+
+          <form id="vipRegistrationForm" novalidate>
+            <!-- 1. Full Name Input -->
+            <div class="form-group val-group" id="groupFullName">
+              <div class="label-row">
+                <label for="valFullName"><i class="fa-solid fa-user"></i> Full Name <span class="req-star">*</span></label>
+                <span class="field-hint">Letters &amp; spaces (min 3 chars)</span>
+              </div>
+              <div class="input-wrap-icon">
+                <i class="fa-solid fa-id-card input-lead-icon"></i>
+                <input type="text" id="valFullName" name="fullName" class="form-control val-input" placeholder="e.g. Mohanesh V" autocomplete="name" aria-describedby="valFullNameError">
+                <span class="status-indicator" id="statusFullName"></span>
+              </div>
+              <div class="val-error-message" id="valFullNameError" role="alert" aria-live="polite"></div>
+            </div>
+
+            <!-- 2. Email Address Input -->
+            <div class="form-group val-group" id="groupEmail">
+              <div class="label-row">
+                <label for="valEmail"><i class="fa-solid fa-envelope"></i> Email Address <span class="req-star">*</span></label>
+                <span class="field-hint">e.g. name@domain.com</span>
+              </div>
+              <div class="input-wrap-icon">
+                <i class="fa-solid fa-at input-lead-icon"></i>
+                <input type="email" id="valEmail" name="email" class="form-control val-input" placeholder="e.g. mohaneshv32007@gmail.com" autocomplete="email" aria-describedby="valEmailError">
+                <span class="status-indicator" id="statusEmail"></span>
+              </div>
+              <div class="val-error-message" id="valEmailError" role="alert" aria-live="polite"></div>
+            </div>
+
+            <!-- 3. Phone Number Input -->
+            <div class="form-group val-group" id="groupPhone">
+              <div class="label-row">
+                <label for="valPhone"><i class="fa-solid fa-phone"></i> Mobile Phone Number <span class="req-star">*</span></label>
+                <span class="field-hint">10-digit mobile number</span>
+              </div>
+              <div class="phone-input-combo">
+                <span class="country-badge"><i class="fa-solid fa-flag"></i> +91 (IN)</span>
+                <div class="input-wrap-icon" style="flex: 1;">
+                  <i class="fa-solid fa-mobile-screen-button input-lead-icon"></i>
+                  <input type="tel" id="valPhone" name="phone" class="form-control val-input" placeholder="98765 43210" autocomplete="tel" maxlength="15" aria-describedby="valPhoneError">
+                  <span class="status-indicator" id="statusPhone"></span>
+                </div>
+              </div>
+              <div class="val-error-message" id="valPhoneError" role="alert" aria-live="polite"></div>
+            </div>
+
+            <!-- 4. Password Input with Strength Meter & Live Checklist -->
+            <div class="form-group val-group" id="groupPassword">
+              <div class="label-row">
+                <label for="valPassword"><i class="fa-solid fa-key"></i> Create Password <span class="req-star">*</span></label>
+                <span class="password-strength-tag" id="passwordStrengthTag">Security: Not Evaluated</span>
+              </div>
+              <div class="input-wrap-icon">
+                <i class="fa-solid fa-lock input-lead-icon"></i>
+                <input type="password" id="valPassword" name="password" class="form-control val-input" placeholder="Enter a strong password" autocomplete="new-password" aria-describedby="valPasswordError">
+                <button type="button" class="btn-toggle-password" id="togglePasswordBtn" aria-label="Toggle password visibility" title="Show/Hide Password">
+                  <i class="fa-regular fa-eye"></i>
+                </button>
+                <span class="status-indicator" id="statusPassword"></span>
+              </div>
+
+              <!-- Live Password Strength Bar -->
+              <div class="strength-meter-wrap" id="strengthMeterWrap">
+                <div class="strength-meter-bar">
+                  <div class="strength-meter-fill" id="strengthFill"></div>
+                </div>
+                <div class="strength-labels">
+                  <span class="strength-text" id="strengthText">Enter at least 8 characters</span>
+                  <span class="strength-score" id="strengthScore">0%</span>
+                </div>
+              </div>
+
+              <!-- Dynamic Password Requirements Checklist -->
+              <div class="password-rules-box" id="passwordRulesBox">
+                <span class="rules-box-title"><i class="fa-solid fa-list-check"></i> Password Requirements:</span>
+                <ul class="rules-list">
+                  <li class="rule-item" id="ruleMinLen"><i class="fa-solid fa-circle-notch rule-icon"></i> At least 8 characters</li>
+                  <li class="rule-item" id="ruleUpper"><i class="fa-solid fa-circle-notch rule-icon"></i> At least 1 uppercase letter (A-Z)</li>
+                  <li class="rule-item" id="ruleLower"><i class="fa-solid fa-circle-notch rule-icon"></i> At least 1 lowercase letter (a-z)</li>
+                  <li class="rule-item" id="ruleNumber"><i class="fa-solid fa-circle-notch rule-icon"></i> At least 1 number (0-9)</li>
+                  <li class="rule-item" id="ruleSpecial"><i class="fa-solid fa-circle-notch rule-icon"></i> At least 1 special character (!@#$%^&amp;*)</li>
+                </ul>
+              </div>
+
+              <div class="val-error-message" id="valPasswordError" role="alert" aria-live="polite"></div>
+            </div>
+
+            <!-- 5. Confirm Password Input -->
+            <div class="form-group val-group" id="groupConfirmPassword">
+              <div class="label-row">
+                <label for="valConfirmPassword"><i class="fa-solid fa-shield-halved"></i> Confirm Password <span class="req-star">*</span></label>
+                <span class="field-hint">Must match password exactly</span>
+              </div>
+              <div class="input-wrap-icon">
+                <i class="fa-solid fa-lock-open input-lead-icon"></i>
+                <input type="password" id="valConfirmPassword" name="confirmPassword" class="form-control val-input" placeholder="Re-enter your password" autocomplete="new-password" aria-describedby="valConfirmPasswordError">
+                <button type="button" class="btn-toggle-password" id="toggleConfirmPasswordBtn" aria-label="Toggle confirm password visibility" title="Show/Hide Password">
+                  <i class="fa-regular fa-eye"></i>
+                </button>
+                <span class="status-indicator" id="statusConfirmPassword"></span>
+              </div>
+              <div class="val-error-message" id="valConfirmPasswordError" role="alert" aria-live="polite"></div>
+            </div>
+
+            <!-- 6. Terms & Conditions Checkbox -->
+            <div class="form-group val-group val-checkbox-group" id="groupTerms">
+              <label class="checkbox-label" for="valTerms">
+                <input type="checkbox" id="valTerms" name="terms" class="val-checkbox">
+                <span class="custom-chk-mark"></span>
+                <span class="chk-text">
+                  I agree to Mohann's Sweet Heart <a href="#privacy" class="inline-link" onclick="event.preventDefault(); showToast('VIP Membership Terms: Fresh artisanal bakes with utmost quality standards in Anangur.');">VIP Terms &amp; Privacy Policy</a>.
+                </span>
+              </label>
+              <div class="val-error-message" id="valTermsError" role="alert" aria-live="polite"></div>
+            </div>
+
+            <!-- 7. Form Action Buttons -->
+            <div class="form-actions-grid">
+              <button type="submit" class="btn btn-primary val-submit-btn" id="valSubmitBtn">
+                <span class="btn-text"><i class="fa-solid fa-circle-check"></i> Register VIP Account</span>
+                <span class="btn-loader" style="display: none;"><i class="fa-solid fa-spinner fa-spin"></i> Validating...</span>
+              </button>
+              <button type="button" class="btn btn-outline val-reset-btn" id="valResetBtn">
+                <i class="fa-solid fa-rotate-left"></i> Reset
+              </button>
+            </div>
+          </form>
         </div>
       </div>
     </div>

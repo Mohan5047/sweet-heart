@@ -1881,6 +1881,352 @@ button {
 }
 
 /* ==========================================================================
+   9.5. VIP PATISSERIE CLUB & FORM VALIDATION PORTAL
+   ========================================================================== */
+.vip-club-section {
+  padding: 6rem 0;
+  background: linear-gradient(180deg, var(--color-white) 0%, var(--color-alabaster) 100%);
+  position: relative;
+}
+
+.vip-container-grid {
+  display: grid;
+  grid-template-columns: 0.95fr 1.15fr;
+  gap: 2.5rem;
+  align-items: start;
+}
+
+.vip-perks-card,
+.vip-form-card {
+  background: var(--color-white);
+  border: 1.5px solid var(--color-sandal-light);
+  border-radius: var(--radius-lg);
+  padding: 2.25rem;
+  box-shadow: var(--shadow-md);
+}
+
+.vip-perks-card {
+  background: linear-gradient(155deg, var(--color-sandal-cream) 0%, var(--color-white) 100%);
+}
+
+.perks-badge,
+.form-header-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: var(--color-sandal-dark);
+  background: var(--color-sandal-cream);
+  border: 1px solid var(--color-sandal-base);
+  padding: 0.35rem 0.9rem;
+  border-radius: var(--radius-full);
+  margin-bottom: 1rem;
+}
+
+.perks-title,
+.vip-form-title {
+  font-family: var(--font-serif);
+  font-size: 1.65rem;
+  color: var(--color-espresso);
+  margin-bottom: 0.5rem;
+}
+
+.perks-desc,
+.vip-form-subtitle {
+  font-size: 0.92rem;
+  color: var(--color-text-muted);
+  margin-bottom: 1.5rem;
+}
+
+.perks-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+  margin-bottom: 1.75rem;
+}
+
+.perk-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.9rem;
+}
+
+.perk-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: var(--color-white);
+  border: 1px solid var(--color-sandal-base);
+  color: var(--color-sandal-deep);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.perk-item h4 {
+  font-size: 0.95rem;
+  color: var(--color-espresso);
+  margin-bottom: 0.15rem;
+}
+
+.perk-item p {
+  font-size: 0.84rem;
+  color: var(--color-text-muted);
+}
+
+.demo-test-controls {
+  padding-top: 1.25rem;
+  border-top: 1px dashed var(--color-sandal-base);
+}
+
+.demo-label {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--color-espresso);
+  margin-bottom: 0.65rem;
+}
+
+.demo-btn-group {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.btn-demo-test {
+  padding: 0.5rem 0.95rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.82rem;
+  font-weight: 600;
+  border: 1px solid transparent;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  transition: var(--transition-fast);
+}
+
+.btn-demo-test.valid-test {
+  background: rgba(46, 125, 50, 0.1);
+  color: #2e7d32;
+  border-color: rgba(46, 125, 50, 0.3);
+}
+
+.btn-demo-test.invalid-test {
+  background: rgba(198, 40, 40, 0.08);
+  color: #c62828;
+  border-color: rgba(198, 40, 40, 0.25);
+}
+
+.val-group {
+  margin-bottom: 1.15rem;
+}
+
+.label-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.4rem;
+}
+
+.label-row label {
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--color-espresso);
+}
+
+.req-star {
+  color: #c62828;
+}
+
+.field-hint,
+.password-strength-tag {
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+}
+
+.input-wrap-icon {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.input-lead-icon {
+  position: absolute;
+  left: 14px;
+  color: var(--color-sandal-deep);
+  font-size: 0.92rem;
+  pointer-events: none;
+}
+
+.val-input {
+  padding-left: 2.55rem !important;
+  padding-right: 2.8rem !important;
+}
+
+.phone-input-combo {
+  display: flex;
+  gap: 0.6rem;
+  align-items: stretch;
+}
+
+.country-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0 0.85rem;
+  background: var(--color-sandal-cream);
+  border: 1px solid var(--color-sandal-light);
+  border-radius: var(--radius-sm);
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--color-espresso);
+  white-space: nowrap;
+}
+
+.btn-toggle-password {
+  position: absolute;
+  right: 36px;
+  background: none;
+  color: var(--color-text-muted);
+  font-size: 0.9rem;
+  padding: 0.25rem;
+}
+
+.status-indicator {
+  position: absolute;
+  right: 12px;
+  font-size: 0.95rem;
+  pointer-events: none;
+}
+
+.val-group.is-valid .val-input {
+  border-color: #2e7d32;
+  background: rgba(46, 125, 50, 0.03);
+}
+
+.val-group.is-valid .status-indicator {
+  color: #2e7d32;
+}
+
+.val-group.is-invalid .val-input {
+  border-color: #c62828;
+  background: rgba(198, 40, 40, 0.03);
+}
+
+.val-group.is-invalid .status-indicator {
+  color: #c62828;
+}
+
+.val-error-message {
+  font-size: 0.78rem;
+  color: #c62828;
+  margin-top: 0.35rem;
+  min-height: 1rem;
+}
+
+.strength-meter-wrap {
+  margin-top: 0.65rem;
+}
+
+.strength-meter-bar {
+  height: 6px;
+  background: var(--color-sandal-cream);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+  margin-bottom: 0.35rem;
+}
+
+.strength-meter-fill {
+  height: 100%;
+  width: 0;
+  background: var(--color-sandal-base);
+  transition: width 0.25s ease, background-color 0.25s ease;
+}
+
+.strength-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+}
+
+.password-rules-box {
+  margin-top: 0.75rem;
+  padding: 0.75rem 0.9rem;
+  background: var(--color-alabaster);
+  border: 1px solid var(--color-sandal-light);
+  border-radius: var(--radius-sm);
+}
+
+.rules-box-title {
+  display: block;
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--color-espresso);
+  margin-bottom: 0.45rem;
+}
+
+.rules-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.35rem 0.75rem;
+  list-style: none;
+}
+
+.rule-item {
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.rule-item.met {
+  color: #2e7d32;
+  font-weight: 600;
+}
+
+.checkbox-label {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  font-size: 0.84rem;
+  color: var(--color-text-body);
+  cursor: pointer;
+}
+
+.inline-link {
+  color: var(--color-sandal-deep);
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.form-actions-grid {
+  display: flex;
+  gap: 0.85rem;
+  margin-top: 1.25rem;
+}
+
+.val-submit-btn {
+  flex: 1;
+}
+
+.btn-outline {
+  background: transparent;
+  border: 1.5px solid var(--color-sandal-base);
+  color: var(--color-espresso);
+}
+
+.btn-outline:hover {
+  background: var(--color-sandal-cream);
+}
+
+/* ==========================================================================
    10. VISIT BOUTIQUE & RESERVATIONS (CSS GRID)
    ========================================================================== */
 .visit-section {
@@ -2633,6 +2979,11 @@ button {
     gap: 2.5rem;
   }
 
+  .vip-container-grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
   .footer-grid {
     grid-template-columns: repeat(2, 1fr);
     gap: 2.5rem;
@@ -2734,6 +3085,14 @@ button {
 
   .form-grid-2 {
     grid-template-columns: 1fr;
+  }
+
+  .rules-list {
+    grid-template-columns: 1fr;
+  }
+
+  .form-actions-grid {
+    flex-direction: column;
   }
 
   .footer-grid {

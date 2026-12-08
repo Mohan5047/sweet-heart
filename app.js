@@ -140,6 +140,7 @@ document.addEventListener('DOMContentLoaded', () => {
   setupMobileDrawer();
   updateCartUI();
   setupScrollSpy();
+  initVipFormValidation();
 });
 
 // --- 4.1 PRELOADER / STARTING SPLASH LOGIC ---
@@ -527,5 +528,180 @@ function setupScrollSpy() {
         });
       }
     });
+  });
+}
+
+// --- 12. VIP CLUB CLIENT-SIDE FORM VALIDATION ---
+function initVipFormValidation() {
+  const form = document.getElementById('vipRegistrationForm');
+  if (!form) return;
+
+  const fields = {
+    fullName: document.getElementById('valFullName'),
+    email: document.getElementById('valEmail'),
+    phone: document.getElementById('valPhone'),
+    password: document.getElementById('valPassword'),
+    confirmPassword: document.getElementById('valConfirmPassword'),
+    terms: document.getElementById('valTerms')
+  };
+
+  const setFieldState = (groupId, statusId, errorId, isValid, message) => {
+    const group = document.getElementById(groupId);
+    const statusEl = document.getElementById(statusId);
+    const errorEl = document.getElementById(errorId);
+    if (!group || !errorEl) return isValid;
+
+    group.classList.toggle('is-valid', isValid);
+    group.classList.toggle('is-invalid', !isValid);
+    if (statusEl) {
+      statusEl.innerHTML = isValid
+        ? '<i class="fa-solid fa-circle-check"></i>'
+        : '<i class="fa-solid fa-circle-exclamation"></i>';
+    }
+    errorEl.textContent = isValid ? '' : message;
+    return isValid;
+  };
+
+  const updatePasswordStrength = (pwd) => {
+    const checks = {
+      ruleMinLen: pwd.length >= 8,
+      ruleUpper: /[A-Z]/.test(pwd),
+      ruleLower: /[a-z]/.test(pwd),
+      ruleNumber: /[0-9]/.test(pwd),
+      ruleSpecial: /[^A-Za-z0-9]/.test(pwd)
+    };
+
+    let metCount = 0;
+    Object.entries(checks).forEach(([ruleId, met]) => {
+      if (met) metCount += 1;
+      const item = document.getElementById(ruleId);
+      if (!item) return;
+      item.classList.toggle('met', met);
+      const icon = item.querySelector('.rule-icon');
+      if (icon) {
+        icon.className = met ? 'fa-solid fa-circle-check rule-icon' : 'fa-solid fa-circle-notch rule-icon';
+      }
+    });
+
+    const pct = metCount * 20;
+    const fill = document.getElementById('strengthFill');
+    const scoreEl = document.getElementById('strengthScore');
+    const textEl = document.getElementById('strengthText');
+    const tagEl = document.getElementById('passwordStrengthTag');
+    const levels = [
+      { label: 'Not Evaluated', color: '#C8A27A', hint: 'Enter at least 8 characters' },
+      { label: 'Very Weak', color: '#c62828', hint: 'Add uppercase, digits, and symbols' },
+      { label: 'Weak', color: '#e65100', hint: 'Getting closer — add missing rules' },
+      { label: 'Fair', color: '#f9a825', hint: 'Almost there for VIP security' },
+      { label: 'Strong', color: '#558b2f', hint: 'Solid password strength' },
+      { label: 'Excellent', color: '#2e7d32', hint: 'Maximum account protection' }
+    ];
+    const level = levels[metCount];
+    if (fill) {
+      fill.style.width = `${pct}%`;
+      fill.style.backgroundColor = level.color;
+    }
+    if (scoreEl) scoreEl.textContent = `${pct}%`;
+    if (textEl) textEl.textContent = level.hint;
+    if (tagEl) tagEl.textContent = `Security: ${level.label}`;
+    return metCount === 5;
+  };
+
+  const validators = {
+    fullName: () => {
+      const val = fields.fullName.value.trim();
+      const ok = /^[A-Za-z\s]{3,}$/.test(val);
+      return setFieldState('groupFullName', 'statusFullName', 'valFullNameError', ok, 'Enter at least 3 letters using alphabets and spaces only.');
+    },
+    email: () => {
+      const val = fields.email.value.trim();
+      const ok = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(val);
+      return setFieldState('groupEmail', 'statusEmail', 'valEmailError', ok, 'Please enter a valid email address (e.g., name@domain.com).');
+    },
+    phone: () => {
+      const digits = fields.phone.value.replace(/\D/g, '');
+      const ok = /^[6-9]\d{9}$/.test(digits);
+      return setFieldState('groupPhone', 'statusPhone', 'valPhoneError', ok, 'Enter a valid 10-digit Indian mobile number starting with 6–9.');
+    },
+    password: () => {
+      const ok = updatePasswordStrength(fields.password.value);
+      return setFieldState('groupPassword', 'statusPassword', 'valPasswordError', ok, 'Password must satisfy all 5 security requirements below.');
+    },
+    confirmPassword: () => {
+      const pwd = fields.password.value;
+      const confirm = fields.confirmPassword.value;
+      const ok = confirm.length > 0 && confirm === pwd;
+      return setFieldState('groupConfirmPassword', 'statusConfirmPassword', 'valConfirmPasswordError', ok, 'Passwords do not match.');
+    },
+    terms: () => {
+      const ok = fields.terms.checked;
+      return setFieldState('groupTerms', null, 'valTermsError', ok, 'Please accept the VIP Terms & Privacy Policy to continue.');
+    }
+  };
+
+  Object.keys(validators).forEach(key => {
+    const el = fields[key];
+    if (!el) return;
+    const evt = key === 'terms' ? 'change' : 'input';
+    el.addEventListener(evt, () => {
+      validators[key]();
+      if (key === 'password' && fields.confirmPassword.value.length > 0) {
+        validators.confirmPassword();
+      }
+    });
+  });
+
+  const bindToggle = (btnId, inputEl) => {
+    const btn = document.getElementById(btnId);
+    if (!btn || !inputEl) return;
+    btn.addEventListener('click', () => {
+      const isHidden = inputEl.type === 'password';
+      inputEl.type = isHidden ? 'text' : 'password';
+      btn.innerHTML = isHidden ? '<i class="fa-regular fa-eye-slash"></i>' : '<i class="fa-regular fa-eye"></i>';
+    });
+  };
+  bindToggle('togglePasswordBtn', fields.password);
+  bindToggle('toggleConfirmPasswordBtn', fields.confirmPassword);
+
+  const resetFormState = () => {
+    form.reset();
+    document.querySelectorAll('.val-group').forEach(g => g.classList.remove('is-valid', 'is-invalid'));
+    document.querySelectorAll('.status-indicator').forEach(s => { s.innerHTML = ''; });
+    document.querySelectorAll('.val-error-message').forEach(e => { e.textContent = ''; });
+    updatePasswordStrength('');
+  };
+
+  document.getElementById('valResetBtn')?.addEventListener('click', resetFormState);
+
+  document.getElementById('btnTestValid')?.addEventListener('click', () => {
+    fields.fullName.value = 'Mohanesh V';
+    fields.email.value = 'mohaneshv32007@gmail.com';
+    fields.phone.value = '9876543210';
+    fields.password.value = 'SweetHeart@2026';
+    fields.confirmPassword.value = 'SweetHeart@2026';
+    fields.terms.checked = true;
+    Object.values(validators).forEach(fn => fn());
+  });
+
+  document.getElementById('btnTestInvalid')?.addEventListener('click', () => {
+    fields.fullName.value = 'M1';
+    fields.email.value = 'invalid-email';
+    fields.phone.value = '12345';
+    fields.password.value = 'weak';
+    fields.confirmPassword.value = 'mismatch';
+    fields.terms.checked = false;
+    Object.values(validators).forEach(fn => fn());
+  });
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const allValid = Object.values(validators).map(fn => fn()).every(Boolean);
+    if (!allValid) {
+      showToast('Please fix the highlighted VIP registration fields.');
+      return;
+    }
+    const memberName = fields.fullName.value.trim();
+    showToast(`Welcome to Chef Mohannn's VIP Club, <strong>${memberName}</strong>! Your 15% voucher is ready.`);
+    resetFormState();
   });
 }
