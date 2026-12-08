@@ -896,6 +896,12 @@
 
     <!-- Cart Drawer Footer -->
     <div class="cart-drawer-footer" id="cartFooter" style="display: none;">
+      <div class="delivery-progress-box" id="deliveryProgressWrap">
+        <div class="delivery-progress-text" id="deliveryProgressText">Add ₹499.00 more for complimentary delivery</div>
+        <div class="delivery-progress-bar">
+          <div class="delivery-progress-fill" id="deliveryProgressFill"></div>
+        </div>
+      </div>
       <div class="cart-summary-line">
         <span>Packaging:</span>
         <span class="free-badge">Sandalwood Gift Box (Free)</span>
@@ -904,9 +910,14 @@
         <span>Estimated Total:</span>
         <span class="cart-total-price" id="cartTotalPrice">₹0.00</span>
       </div>
-      <button class="btn btn-primary btn-block checkout-btn" onclick="handleCheckout()">
-        <i class="fa-solid fa-lock"></i> Proceed to Checkout (₹)
-      </button>
+      <div class="cart-footer-actions">
+        <button type="button" class="btn btn-outline btn-clear-bag" onclick="clearCart()" aria-label="Clear shopping bag">
+          <i class="fa-solid fa-trash-can"></i>
+        </button>
+        <button class="btn btn-primary btn-block checkout-btn" onclick="handleCheckout()">
+          <i class="fa-solid fa-lock"></i> Proceed to Checkout (₹)
+        </button>
+      </div>
     </div>
   </aside>
 
@@ -922,6 +933,11 @@
 
   <!-- Toast Notification Container -->
   <div class="toast-container" id="toastContainer"></div>
+
+  <!-- Back to Top Button -->
+  <button type="button" class="back-to-top-btn" id="backToTopBtn" aria-label="Back to top" title="Back to Top">
+    <i class="fa-solid fa-arrow-up"></i>
+  </button>
 
   <!-- Sticky Mobile Action Bar -->
   <div class="mobile-sticky-actionbar">

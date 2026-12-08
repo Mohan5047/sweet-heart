@@ -433,6 +433,14 @@ function removeFromCart(id) {
   showToast("Item removed from bag.");
 }
 
+function clearCart() {
+  if (cart.length === 0) return;
+  cart = [];
+  saveCart();
+  updateCartUI();
+  showToast("Your bakery bag has been cleared.");
+}
+
 function saveCart() {
   localStorage.setItem('mohann_sweetheart_cart', JSON.stringify(cart));
 }
@@ -440,11 +448,25 @@ function saveCart() {
 function updateCartUI() {
   const totalCount = cart.reduce((sum, item) => sum + item.qty, 0);
   const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+  const freeThreshold = 499;
 
   if (cartCountBadge) cartCountBadge.textContent = totalCount;
   if (mobCartBadge) mobCartBadge.textContent = totalCount;
   if (cartTotalItems) cartTotalItems.textContent = totalCount;
   if (cartTotalPrice) cartTotalPrice.textContent = `₹${totalPrice.toFixed(2)}`;
+
+  const deliveryText = document.getElementById('deliveryProgressText');
+  const deliveryFill = document.getElementById('deliveryProgressFill');
+  if (deliveryText && deliveryFill) {
+    const pct = Math.min(100, (totalPrice / freeThreshold) * 100);
+    deliveryFill.style.width = `${pct}%`;
+    if (totalPrice >= freeThreshold) {
+      deliveryText.innerHTML = '<i class="fa-solid fa-circle-check" style="color:#2e7d32;"></i> Complimentary Sandalwood Delivery Unlocked!';
+    } else {
+      const remaining = (freeThreshold - totalPrice).toFixed(2);
+      deliveryText.textContent = `Add ₹${remaining} more for complimentary delivery`;
+    }
+  }
 
   if (!cartItemsContainer) return;
 
@@ -598,6 +620,13 @@ function setupScrollSpy() {
   const navbar = document.getElementById('navbar');
   const sections = document.querySelectorAll('section[id]');
   const navLinks = document.querySelectorAll('.nav-link');
+  const backToTopBtn = document.getElementById('backToTopBtn');
+
+  if (backToTopBtn) {
+    backToTopBtn.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
 
   window.addEventListener('scroll', () => {
     const scrollY = window.pageYOffset;
@@ -608,6 +637,10 @@ function setupScrollSpy() {
       } else {
         navbar.style.boxShadow = 'none';
       }
+    }
+
+    if (backToTopBtn) {
+      backToTopBtn.classList.toggle('visible', scrollY > 420);
     }
 
     sections.forEach(section => {
