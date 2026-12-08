@@ -10,15 +10,15 @@
 const BAKERY_PRODUCTS = [
   {
     id: 1,
-    name: "Cascading Cream Triangle Slice",
+    name: "Noir Black Truffle Triangle Slice",
     category: "desserts",
     categoryLabel: "Plated Dessert",
-    price: 380.00,
+    price: 420.00,
     portion: "Plated Slice (Single Serving)",
     rating: 4.99,
-    reviews: 410,
-    image: "https://images.unsplash.com/photo-1565958011703-44f9829ba187?auto=format&fit=crop&w=800&q=80",
-    description: "Chef Mohannn's signature triangular layered cake slice on fine porcelain with rich, velvety French chantilly cream cascading delicately from the top."
+    reviews: 448,
+    image: "https://images.unsplash.com/photo-1606890737304-57a1ca8a5b62?auto=format&fit=crop&w=800&q=80",
+    description: "Chef Mohannn's signature deep obsidian black cocoa triangle cake slice on fine porcelain, topped with velvety white French chantilly cream cascading from the top."
   },
   {
     id: 2,

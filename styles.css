@@ -1080,6 +1080,16 @@ button {
   border: 2px solid var(--color-sandal-base);
 }
 
+.noir-black-card .cake-badge {
+  background: #14110f;
+  color: var(--color-gold);
+  border: 1px solid rgba(212, 175, 55, 0.45);
+}
+
+.noir-black-card .main-hero-cake {
+  filter: contrast(1.06) saturate(1.05);
+}
+
 /* Floating Glassmorphic Badges */
 .floating-tag {
   position: absolute;
