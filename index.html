@@ -288,6 +288,28 @@
         <button class="filter-pill" data-category="desserts"><i class="fa-solid fa-ice-cream"></i> Plated Desserts</button>
       </div>
 
+      <!-- Search, Eggless Filter & Sort Controls (Flexbox) -->
+      <div class="menu-controls-bar">
+        <div class="menu-search-box">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="search" id="menuSearchInput" placeholder="Search cakes, truffle, pistachio, macarons..." aria-label="Search bakery menu">
+          <button type="button" class="menu-search-clear" id="menuSearchClear" aria-label="Clear search" style="display: none;">&times;</button>
+        </div>
+        <div class="menu-sort-group">
+          <button type="button" class="eggless-toggle-btn" id="egglessFilterToggle" aria-pressed="false">
+            <i class="fa-solid fa-leaf"></i>
+            <span>Eggless Only</span>
+          </button>
+          <label for="menuSortSelect" class="sr-only">Sort delicacies</label>
+          <select id="menuSortSelect" class="menu-sort-select" aria-label="Sort menu items">
+            <option value="featured">Sort: Chef's Featured</option>
+            <option value="price-asc">Price: Low to High (₹)</option>
+            <option value="price-desc">Price: High to Low (₹)</option>
+            <option value="rating">Highest Rated</option>
+          </select>
+        </div>
+      </div>
+
       <!-- Products Display Grid (CSS Grid) -->
       <div class="products-grid" id="productsGrid">
         <!-- Dynamically rendered by app.js with INR (₹) prices -->

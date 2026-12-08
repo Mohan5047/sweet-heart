@@ -13,6 +13,7 @@ const BAKERY_PRODUCTS = [
     name: "Noir Black Truffle Triangle Slice",
     category: "desserts",
     categoryLabel: "Plated Dessert",
+    eggless: true,
     price: 420.00,
     portion: "Plated Slice (Single Serving)",
     rating: 4.99,
@@ -25,6 +26,7 @@ const BAKERY_PRODUCTS = [
     name: "Parisian Opera 24K Gold",
     category: "cakes",
     categoryLabel: "Signature Cake",
+    eggless: false,
     price: 1250.00,
     portion: "1 Kg (Serves 8-10)",
     rating: 4.95,
@@ -37,6 +39,7 @@ const BAKERY_PRODUCTS = [
     name: "Pistachio Rose Mille-Feuille",
     category: "pastries",
     categoryLabel: "French Pastry",
+    eggless: true,
     price: 350.00,
     portion: "Individual Pastry",
     rating: 4.92,
@@ -49,6 +52,7 @@ const BAKERY_PRODUCTS = [
     name: "Mohann's Royal Macaron Box (12 pcs)",
     category: "macarons",
     categoryLabel: "Macaron Box",
+    eggless: false,
     price: 750.00,
     portion: "Box of 12 Assorted",
     rating: 4.99,
@@ -61,6 +65,7 @@ const BAKERY_PRODUCTS = [
     name: "Madagascar Vanilla Bean Choux",
     category: "pastries",
     categoryLabel: "French Pastry",
+    eggless: false,
     price: 280.00,
     portion: "Set of 2 Éclairs",
     rating: 4.89,
@@ -73,6 +78,7 @@ const BAKERY_PRODUCTS = [
     name: "Fleur de Sel Caramel Soufflé",
     category: "desserts",
     categoryLabel: "Plated Dessert",
+    eggless: false,
     price: 420.00,
     portion: "Single Serving",
     rating: 4.96,
@@ -85,6 +91,7 @@ const BAKERY_PRODUCTS = [
     name: "Sandalwood Honey Peach Cake",
     category: "cakes",
     categoryLabel: "Signature Cake",
+    eggless: true,
     price: 950.00,
     portion: "1 Kg (Serves 8-10)",
     rating: 4.97,
@@ -97,6 +104,7 @@ const BAKERY_PRODUCTS = [
     name: "Grand Raspberry Tartlet",
     category: "pastries",
     categoryLabel: "French Pastry",
+    eggless: true,
     price: 320.00,
     portion: "Individual Tartlet",
     rating: 4.93,
@@ -109,6 +117,9 @@ const BAKERY_PRODUCTS = [
 // --- 2. STATE MANAGEMENT ---
 let cart = JSON.parse(localStorage.getItem('mohann_sweetheart_cart')) || [];
 let activeCategory = 'all';
+let searchQuery = '';
+let egglessOnly = false;
+let sortMode = 'featured';
 
 // --- 3. DOM ELEMENTS ---
 const productsGrid = document.getElementById('productsGrid');
@@ -203,16 +214,41 @@ function dismissPreloader() {
 // --- 5. RENDER PRODUCTS GRID (INR ₹) ---
 function renderProducts() {
   if (!productsGrid) return;
-  
-  const filteredProducts = activeCategory === 'all' 
-    ? BAKERY_PRODUCTS 
-    : BAKERY_PRODUCTS.filter(p => p.category === activeCategory);
+
+  const query = searchQuery.trim().toLowerCase();
+  let filteredProducts = BAKERY_PRODUCTS.filter(p => {
+    const matchesCategory = activeCategory === 'all' || p.category === activeCategory;
+    const matchesEggless = !egglessOnly || p.eggless;
+    const matchesQuery = !query || p.name.toLowerCase().includes(query) || p.description.toLowerCase().includes(query) || p.categoryLabel.toLowerCase().includes(query);
+    return matchesCategory && matchesEggless && matchesQuery;
+  });
+
+  if (sortMode === 'price-asc') {
+    filteredProducts = [...filteredProducts].sort((a, b) => a.price - b.price);
+  } else if (sortMode === 'price-desc') {
+    filteredProducts = [...filteredProducts].sort((a, b) => b.price - a.price);
+  } else if (sortMode === 'rating') {
+    filteredProducts = [...filteredProducts].sort((a, b) => b.rating - a.rating);
+  }
+
+  if (filteredProducts.length === 0) {
+    productsGrid.innerHTML = `
+      <div class="menu-empty-state">
+        <i class="fa-solid fa-cake-candles"></i>
+        <h3>No matching delicacies found</h3>
+        <p>Try clearing your search or switching category filters to see all of Chef Mohannn's bakes.</p>
+        <button type="button" class="btn btn-primary" onclick="resetMenuFilters()">Show All Delights</button>
+      </div>
+    `;
+    return;
+  }
 
   productsGrid.innerHTML = filteredProducts.map(product => `
     <div class="product-card" data-id="${product.id}">
       <div class="product-img-box">
         <img src="${product.image}" alt="${product.name}" class="product-img" loading="lazy">
         <span class="product-category-tag">${product.categoryLabel}</span>
+        ${product.eggless ? '<span class="eggless-pill"><i class="fa-solid fa-leaf"></i> 100% Eggless</span>' : ''}
         <button class="product-quick-btn" onclick="openQuickView(${product.id})" title="Quick Preview" aria-label="Preview ${product.name}">
           <i class="fa-solid fa-eye"></i>
         </button>
@@ -242,7 +278,29 @@ function renderProducts() {
   `).join('');
 }
 
-// --- 6. CATEGORY FILTER ---
+function resetMenuFilters() {
+  activeCategory = 'all';
+  searchQuery = '';
+  egglessOnly = false;
+  sortMode = 'featured';
+
+  const searchInput = document.getElementById('menuSearchInput');
+  const clearBtn = document.getElementById('menuSearchClear');
+  const eggBtn = document.getElementById('egglessFilterToggle');
+  const sortSelect = document.getElementById('menuSortSelect');
+
+  if (searchInput) searchInput.value = '';
+  if (clearBtn) clearBtn.style.display = 'none';
+  if (eggBtn) {
+    eggBtn.classList.remove('active');
+    eggBtn.setAttribute('aria-pressed', 'false');
+  }
+  if (sortSelect) sortSelect.value = 'featured';
+  filterPills.forEach(p => p.classList.toggle('active', p.getAttribute('data-category') === 'all'));
+  renderProducts();
+}
+
+// --- 6. CATEGORY FILTER, SEARCH & SORT ---
 function setupFilterListeners() {
   filterPills.forEach(pill => {
     pill.addEventListener('click', () => {
@@ -252,6 +310,44 @@ function setupFilterListeners() {
       renderProducts();
     });
   });
+
+  const searchInput = document.getElementById('menuSearchInput');
+  const clearBtn = document.getElementById('menuSearchClear');
+  const eggBtn = document.getElementById('egglessFilterToggle');
+  const sortSelect = document.getElementById('menuSortSelect');
+
+  if (searchInput) {
+    searchInput.addEventListener('input', () => {
+      searchQuery = searchInput.value;
+      if (clearBtn) clearBtn.style.display = searchQuery ? 'block' : 'none';
+      renderProducts();
+    });
+  }
+
+  if (clearBtn && searchInput) {
+    clearBtn.addEventListener('click', () => {
+      searchQuery = '';
+      searchInput.value = '';
+      clearBtn.style.display = 'none';
+      renderProducts();
+    });
+  }
+
+  if (eggBtn) {
+    eggBtn.addEventListener('click', () => {
+      egglessOnly = !egglessOnly;
+      eggBtn.classList.toggle('active', egglessOnly);
+      eggBtn.setAttribute('aria-pressed', String(egglessOnly));
+      renderProducts();
+    });
+  }
+
+  if (sortSelect) {
+    sortSelect.addEventListener('change', () => {
+      sortMode = sortSelect.value;
+      renderProducts();
+    });
+  }
 }
 
 // --- 7. CART ENGINE ---
